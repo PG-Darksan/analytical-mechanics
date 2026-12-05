@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>解析力学アトラス — 見て・動かして・本質がわかる解析力学入門ガイド</title>
+  <meta
+    name="description"
+    content="一般化座標・最小作用の原理・オイラー＝ラグランジュ方程式・ネーターの定理・ハミルトン力学・位相空間とリウヴィルの定理・ポアソン括弧まで。高精度の物理シミュレーションと図解・4択クイズ・用語辞典で直感的に学べる解析力学の総合Webガイド。"
+  />
+  <meta property="og:title" content="解析力学アトラス — 見て・動かして・本質がわかる解析力学入門ガイド" />
+  <meta
+    property="og:description"
+    content="力ではなく『作用』で世界を読む。最小作用の経路変分・位相空間とリウヴィルの定理・二重振り子カオス・ケプラー有効ポテンシャル・連成振動子ラボ・クイズ16問＆用語辞書30語を搭載。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/analytical-mechanics/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for publication-grade mathematical typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="解析力学アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">解析力学アトラス</span>
+          <span class="brand-sub">Analytical Mechanics</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#overview">全体像</a>
+        <a class="nav-link" href="#action">最小作用</a>
+        <a class="nav-link" href="#lagrangian">ラグランジュ</a>
+        <a class="nav-link" href="#noether">ネーター</a>
+        <a class="nav-link" href="#hamiltonian">ハミルトン</a>
+        <a class="nav-link" href="#lab">動く実験室</a>
+        <a class="nav-link" href="#advanced">発展・現代物理</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="ライト・ダークテーマ切替">
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <nav class="mobile-nav-grid" aria-label="モバイルナビゲーション">
+      <a class="nav-link" href="#overview">1. 解析力学の全体像</a>
+      <a class="nav-link" href="#action">2. 最小作用の原理</a>
+      <a class="nav-link" href="#lagrangian">3. ラグランジュ力学</a>
+      <a class="nav-link" href="#noether">4. ネーターの定理</a>
+      <a class="nav-link" href="#hamiltonian">5. ハミルトン・位相空間</a>
+      <a class="nav-link" href="#lab">6. 動く解析力学ラボ</a>
+      <a class="nav-link" href="#advanced">7. 発展と現代物理</a>
+      <a class="nav-link" href="#quiz-glossary">8. クイズ・用語辞書</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">INTERACTIVE GUIDE TO ANALYTICAL MECHANICS</p>
+            <h1 class="hero-title">力ではなく「作用」で<br />自然界の法則を読む。</h1>
+            <p class="hero-lead">
+              ニュートン力学のベクトル方程式から、スカラーのエネルギーと<strong>「最小作用の原理」</strong>へ。座標系の呪縛から解放され、量子力学・相対性理論・素粒子論すべての共通言語となった解析力学を、<strong>動かして確かめる物理シミュレーション</strong>と丁寧な導出で解き明かします。
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#overview">第1章から体系的に学ぶ</a>
+              <a class="btn btn-secondary" href="#lab">動く実験室で体感する</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <span class="hero-metric-num">8 Chapters</span>
+                <span class="hero-metric-label">変分原理〜現代物理まで</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-num">6 Simulators</span>
+                <span class="hero-metric-label">RK4＆シンプレクティック計算</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-num">16 Quiz / 30 Terms</span>
+                <span class="hero-metric-label">理解度クイズ＆用語辞書</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive Observatory -->
+          <div class="hero-canvas-card">
+            <div class="hero-canvas-head">
+              <span class="hero-canvas-title">LIVE OBSERVATORY</span>
+              <div class="hero-mode-tabs" role="tablist" aria-label="ヒーローシミュレーション切替">
+                <button type="button" class="hero-mode-btn active" data-hero-mode="double">二重振り子</button>
+                <button type="button" class="hero-mode-btn" data-hero-mode="action">最小作用</button>
+                <button type="button" class="hero-mode-btn" data-hero-mode="phase">位相空間</button>
+              </div>
+            </div>
+            <div class="hero-canvas-wrap">
+              <canvas id="hero-canvas" aria-label="解析力学ライブシミュレーション"></canvas>
+            </div>
+            <div class="hero-canvas-foot">
+              <span class="hero-canvas-readout" id="hero-readout">計算中...</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-secondary btn-xs" id="hero-pause-btn">一時停止</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="hero-reset-btn">リセット</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Roadmap Strip -->
+        <nav class="roadmap-strip" aria-label="学習ロードマップ">
+          <a class="roadmap-step" href="#overview">
+            <span class="roadmap-num">CHAPTER 01</span>
+            <span class="roadmap-name">一般化座標と自由度</span>
+            <span class="roadmap-desc">束縛力を消去する視点転換</span>
+          </a>
+          <a class="roadmap-step" href="#action">
+            <span class="roadmap-num">CHAPTER 02</span>
+            <span class="roadmap-name">最小作用の原理</span>
+            <span class="roadmap-desc">経路変分とオイラー＝ラグランジュ</span>
+          </a>
+          <a class="roadmap-step" href="#lagrangian">
+            <span class="roadmap-num">CHAPTER 03</span>
+            <span class="roadmap-name">ラグランジュ力学</span>
+            <span class="roadmap-desc">ケプラー・二重振り子・電磁場</span>
+          </a>
+          <a class="roadmap-step" href="#noether">
+            <span class="roadmap-num">CHAPTER 04</span>
+            <span class="roadmap-name">対称性とネーターの定理</span>
+            <span class="roadmap-desc">保存則の真の正体を解く</span>
+          </a>
+          <a class="roadmap-step" href="#hamiltonian">
+            <span class="roadmap-num">CHAPTER 05</span>
+            <span class="roadmap-name">ハミルトンと位相空間</span>
+            <span class="roadmap-desc">正準方程式とリウヴィルの定理</span>
+          </a>
+          <a class="roadmap-step" href="#lab">
+            <span class="roadmap-num">CHAPTER 06</span>
+            <span class="roadmap-name">動く解析力学ラボ</span>
+            <span class="roadmap-desc">カオス・有効ポテンシャル・基準振動</span>
+          </a>
+          <a class="roadmap-step" href="#advanced">
+            <span class="roadmap-num">CHAPTER 07</span>
+            <span class="roadmap-name">正準変換と現代物理</span>
+            <span class="roadmap-desc">ポアソン括弧・経路積分・6つの罠</span>
+          </a>
+          <a class="roadmap-step" href="#quiz-glossary">
+            <span class="roadmap-num">CHAPTER 08</span>
+            <span class="roadmap-name">4択クイズ＆用語辞書</span>
+            <span class="roadmap-desc">全16問の実力テストと30語辞典</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 1: Overview, Newton -> Analytical Mechanics, DOF Explorer
+         ==================================================================== -->
+    <section class="chapter" id="overview">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · PARADIGM SHIFT</p>
+          <h2 class="chapter-title">ニュートン力学から解析力学へ — なぜ新しい力学が必要なのか？</h2>
+          <p class="chapter-intro">
+            高校や大学初年次で学ぶニュートン力学 $\mathbf{F} = m\mathbf{a}$ は極めて強力ですが、振り子の張力や動く斜面からの垂直抗力など「運動の結果としてはじめて決まる<strong>束縛力</strong>」や、極座標・回転座標系での複雑なベクトル微分が立ちはだかります。18〜19世紀にオイラー、ラグランジュ、ハミルトンが築いた解析力学は、<strong>「力（ベクトル）」ではなく「エネルギー（スカラー）」と「変分原理」</strong>を土台に置くことで、この壁を一挙に突破しました。
+          </p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:32px;">
+          <article class="card">
+            <span class="card-tag">突破点 1</span>
+            <h3>束縛力を書かずに解ける</h3>
+            <p>
+              レールの上を滑る質点や二重振り子では、束縛力（垂直抗力や張力）は運動の方向と常に垂直で仕事をしません（ダランベールの原理）。<strong>一般化座標</strong>を自由度の数だけ選べば、未知の束縛力を一度も式に書かずに運動方程式が得られます。
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-tag vermilion">突破点 2</span>
+            <h3>どんな座標でも同じ形（共変性）</h3>
+            <p>
+              直交座標 $(x, y, z)$ でも極座標 $(r, \theta)$ でも動く斜面の座標 $(X, s)$ でも、基本方程式 $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = 0$ の形は一切変わりません。遠心力やコリオリ力も自動計算されます。
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-tag teal">突破点 3</span>
+            <h3>現代物理学すべての共通言語</h3>
+            <p>
+              「力」という概念は量子力学や一般相対性理論では主役から退きますが、<strong>ラグランジアン・作用・ハミルトニアン・対称性</strong>はそのまま場の量子論・素粒子標準模型・宇宙論の心臓部として生き続けています。
+            </p>
+          </article>
+        </div>
+
+        <!-- 3-Formalism Comparison Table -->
+        <h3 class="sub-heading">古典力学の3つの定式化を比較する</h3>
+        <div class="table-wrap" style="margin-bottom:38px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>ニュートン力学（1687）</th>
+                <th>ラグランジュ力学（1788）</th>
+                <th>ハミルトン力学（1833）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>主役の物理量</th>
+                <td>力ベクトル $\mathbf{F}$、加速度 $\mathbf{a}$</td>
+                <td>ラグランジアン $L(q, \dot{q}, t) = T - V$（スカラー）</td>
+                <td>ハミルトニアン $H(q, p, t)$（エネルギー関数）</td>
+              </tr>
+              <tr>
+                <th>独立変数・空間</th>
+                <td>3次元位置 $\mathbf{r}(t)$（ユークリッド空間）</td>
+                <td>一般化座標と速度 $(q_i, \dot{q}_i)$（配位空間の接束）</td>
+                <td>座標と運動量 $(q_i, p_i)$（$2n$ 次元位相空間）</td>
+              </tr>
+              <tr>
+                <th>基本方程式</th>
+                <td>$m\ddot{\mathbf{r}} = \mathbf{F}$（2階ベクトル方程式）</td>
+                <td>$\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = 0$（2階・$n$ 本）</td>
+                <td>$\dot{q}_i = \frac{\partial H}{\partial p_i},\; \dot{p}_i = -\frac{\partial H}{\partial q_i}$（1階・$2n$ 本）</td>
+              </tr>
+              <tr>
+                <th>得意分野</th>
+                <td>摩擦・空気抵抗など散逸力がある系、素朴な力学問題</td>
+                <td>複雑な束縛系、曲線座標、対称性と保存則（ネーター）、場の理論</td>
+                <td>位相空間の幾何、カオス・統計力学、天体力学、正準量子化</td>
+              </tr>
+              <tr>
+                <th>現代物理への接続</th>
+                <td>古典極限・工学シミュレーション</td>
+                <td>ファインマンの経路積分、一般相対論、素粒子標準模型のラグランジアン</td>
+                <td>シュレーディンガー方程式、ハイゼンベルク方程式、統計力学の分配関数</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive DOF Explorer -->
+        <h3 class="sub-heading">インタラクティブ図解：自由度と一般化座標エクスプローラー</h3>
+        <p style="margin-bottom:16px;font-size:0.94rem;">
+          モデルを切り替えて、「直交座標の変数の数 − 束縛条件の数 ＝ 真の自由度」という一般化座標の威力を確かめてみましょう。
+        </p>
+        <div class="tab-bar" id="dof-tabs" role="tablist" aria-label="力学モデル選択"></div>
+        <div class="card" id="dof-stage"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: Principle of Least Action & Calculus of Variations
+         ==================================================================== -->
+    <section class="chapter alt-band" id="action">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · PRINCIPLE OF STATIONARY ACTION</p>
+          <h2 class="chapter-title">最小作用の原理と変分法 — 自然は「最も節約できる経路」を選ぶ</h2>
+          <p class="chapter-intro">
+            ボールを真上に投げ上げると、なぜ決まった放物線を描くのでしょうか？ ニュートン力学は「毎瞬間、重力が速度を少しずつ変えるから（局所的・因果的視点）」と答えます。一方、解析力学は驚くほど異なる答えを返します——<strong>「始点と終点を結ぶ無数の可能な経路の中で、『作用 $S$』が停留（多くの場合最小）になる1本の経路を自然が選ぶから（大域的視点）」</strong>。
+          </p>
+        </div>
+
+        <div class="formula-box vermilion">
+          <div class="formula-caption">ハミルトンの原理（最小作用 / 停留作用の原理）</div>
+          <div class="formula-math">
+            $$S[q] = \int_{t_1}^{t_2} L\bigl(q(t), \dot{q}(t), t\bigr)\,dt, \qquad \delta S = 0$$
+          </div>
+          <p class="formula-note">
+            $L = T - V$ は「運動エネルギー − ポテンシャルエネルギー」。もし $T + V$ なら保存量（定数）なので面白くありませんが、<strong>引き算 $T - V$</strong> を時間積分すると「急激にスピードを出して $T$ を大きくしすぎる無駄」と「低い位置にとどまって $-V$ を増やす無駄」の絶妙なバランス点で真の軌道が選ばれるのです！
+          </p>
+        </div>
+
+        <!-- Interactive Action Simulator -->
+        <div class="sim-panel">
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <h3>インタラクティブ実験 1：放物運動の経路変分と作用 $S$ の最小化</h3>
+              <p>質量 $m=1\,\text{kg}$ のボールを $t=0$ に $y=0$ から投げ上げ、$t=2\,\text{s}$ に $y=0$ へ戻す仮想経路 $y(t) = y_{\text{true}}(t) + \alpha_1\sin(\frac{\pi t}{T}) + \alpha_2\sin(\frac{2\pi t}{T})$ を試してみましょう。</p>
+            </div>
+            <div class="control-btn-row">
+              <button type="button" class="btn btn-vermilion btn-sm" id="action-snap-btn">真の軌道へ戻す（δS = 0）</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="action-rand-btn">ランダムに歪める</button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-stage">
+              <div class="sim-dual-canvas">
+                <canvas id="action-path-canvas" aria-label="放物運動の真の軌道と仮想経路の比較グラフ"></canvas>
+                <canvas id="action-curve-canvas" aria-label="変分振幅に対する作用Sの曲線"></canvas>
+              </div>
+              <div class="sim-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>真の放物線軌道（自然が選ぶ経路）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>あなたが曲げた仮想経路</span>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="action-a1">1次変分モード $\alpha_1$（全体の高さのズレ）</label>
+                  <span class="control-val" id="action-a1-val">+1.60 m</span>
+                </div>
+                <input type="range" id="action-a1" min="-3.0" max="3.0" step="0.05" value="1.60" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="action-a2">2次変分モード $\alpha_2$（S字のうねり）</label>
+                  <span class="control-val" id="action-a2-val">0.00 m</span>
+                </div>
+                <input type="range" id="action-a2" min="-1.5" max="1.5" step="0.05" value="0.00" />
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile">
+                  <span class="metric-tile-label">運動エネルギー積分 $\int T\,dt$</span>
+                  <span class="metric-tile-value" id="action-int-t">--</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile-label">位置エネルギー積分 $\int V\,dt$</span>
+                  <span class="metric-tile-value" id="action-int-v">--</span>
+                </div>
+                <div class="metric-tile highlight">
+                  <span class="metric-tile-label">現在の作用 $S = \int(T-V)dt$</span>
+                  <span class="metric-tile-value" id="action-val-s">--</span>
+                </div>
+                <div class="metric-tile teal-highlight">
+                  <span class="metric-tile-label">最小値との差 $\Delta S = S - S_{\min}$</span>
+                  <span class="metric-tile-value" id="action-val-ds">--</span>
+                </div>
+              </div>
+
+              <div class="sim-explain">
+                <strong>観察ポイント：</strong>$\alpha_1 > 0$（高く寄り道）にすると位置エネルギー $\int V\,dt$ が増えて $-V$ は下がりますが、急いで登り降りするため $\int T\,dt$ がそれ以上に急増します。逆に低くしても $\int V\,dt$ の減少が響き、<strong>どんな曲線に変えても必ず $\Delta S \ge 0$</strong> になります！
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Derivation of Euler-Lagrange Equation -->
+        <h3 class="sub-heading">変分 $\delta S = 0$ からオイラー–ラグランジュ方程式を導く4ステップ</h3>
+        <div class="steps-list">
+          <article class="step-card">
+            <div><span class="step-num">1</span><span class="step-title">真の経路に微小なズレ $\eta(t)$ を足す</span></div>
+            <div class="step-body">
+              <p>真の軌道 $q(t)$ に、両端でゼロになる任意の滑らかな関数 $\eta(t)$（$\eta(t_1)=\eta(t_2)=0$）を微小量 $\varepsilon$ だけ加えた仮想経路 $q_\varepsilon(t) = q(t) + \varepsilon\eta(t)$ を考えます。</p>
+            </div>
+          </article>
+          <article class="step-card">
+            <div><span class="step-num">2</span><span class="step-title">$\varepsilon$ で微分して1次変分をとる</span></div>
+            <div class="step-body">
+              <p>停留条件 $\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{\varepsilon=0} = 0$ に多変数の連鎖律を適用します：</p>
+              $$\int_{t_1}^{t_2} \left( \frac{\partial L}{\partial q}\eta(t) + \frac{\partial L}{\partial \dot{q}}\dot{\eta}(t) \right) dt = 0$$
+            </div>
+          </article>
+          <article class="step-card">
+            <div><span class="step-num">3</span><span class="step-title">第2項を「部分積分」して $\dot{\eta}$ を消す</span></div>
+            <div class="step-body">
+              <p>端点条件 $\eta(t_1)=\eta(t_2)=0$ により境界項 $\left[\frac{\partial L}{\partial \dot{q}}\eta\right]_{t_1}^{t_2}$ が綺麗に消え、</p>
+              $$\int_{t_1}^{t_2} \left( \frac{\partial L}{\partial q} - \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} \right)\eta(t)\,dt = 0$$
+            </div>
+          </article>
+          <article class="step-card">
+            <div><span class="step-num">4</span><span class="step-title">変分法の基本補題で方程式が完成！</span></div>
+            <div class="step-body">
+              <p>どんな形の $\eta(t)$ を選んでも積分がゼロになるには、カッコの中身が恒等的にゼロでなければなりません：</p>
+              $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0 \quad (i = 1, \dots, n)$$
+            </div>
+          </article>
+        </div>
+
+        <div class="card-subtle" style="margin-top:20px;">
+          <span class="card-tag amber">歴史コラム · 変分法の誕生</span>
+          <h4 style="font-size:1.05rem;margin-bottom:6px;">最速降下曲線（ブラキストクローネ問題, 1696年）</h4>
+          <p style="font-size:0.9rem;">
+            ヨハン・ベルヌーイがヨーロッパ中の数学者に挑戦状を叩きつけた問題：「高さの異なる2点 $A, B$ を結ぶ滑り台で、重力だけで最も速く降りられる曲線の形は？」。直線ではなく<strong>サイクロイド（車輪上の1点が描く曲線）</strong>であることを、ニュートン・ライプニッツ・ベルヌーイ兄弟・ロピタルらが証明しました。この「ある積分を最小にする曲線を探す」技術こそが変分法であり、やがて最小作用の原理へと結実しました。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: Lagrangian Mechanics
+         ==================================================================== -->
+    <section class="chapter" id="lagrangian">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · LAGRANGIAN MECHANICS</p>
+          <h2 class="chapter-title">ラグランジュ力学 — 4ステップの黄金レシピと王道モデル導出</h2>
+          <p class="chapter-intro">
+            ラグランジュ力学の凄さは、どれほど複雑に見える系であっても<strong>まったく同じ4ステップの手順</strong>で機械的に運動方程式を引き出せる点にあります。さらに「循環座標」を見抜けば、方程式を解く前から保存則を手にできます。
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:32px;">
+          <div class="card">
+            <span class="card-tag">STEP 1</span>
+            <h3>一般化座標を選ぶ</h3>
+            <p>束縛条件を自然に満たす独立変数 $q_1, \dots, q_n$ を自由度の数だけ決めます（角度 $\theta$ や距離 $r, s$ など）。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 2</span>
+            <h3>$T$ と $V$ を書く</h3>
+            <p>直交座標を $q_i$ で表して時間微分し、運動エネルギー $T(q, \dot{q})$ とポテンシャル $V(q)$ をスカラーで書きます。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 3</span>
+            <h3>$L = T - V$ を作る</h3>
+            <p>足し算ではなく<strong>引き算</strong>でラグランジアン $L$ を構成し、陽に含まれない循環座標がないかチェックします。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 4</span>
+            <h3>方程式に代入</h3>
+            <p>$\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} = \frac{\partial L}{\partial q_i}$ を各 $i$ について計算すれば、見かけの力も自動で揃った運動方程式が完成！</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:34px;">
+          <div class="formula-box">
+            <div class="formula-caption">一般化運動量 ＆ 循環座標の法則</div>
+            <div class="formula-math">
+              $$p_i \equiv \frac{\partial L}{\partial \dot{q}_i}, \qquad \frac{\partial L}{\partial q_k} = 0 \implies \frac{dp_k}{dt} = 0$$
+            </div>
+            <p class="formula-note">
+              座標 $q_k$ 自体が $L$ に現れないとき（$\dot{q}_k$ は含まれてよい）、$q_k$ を<strong>循環座標（無視できる座標）</strong>と呼び、対応する一般化運動量 $p_k$ が自動的に保存量となります。
+            </p>
+          </div>
+          <div class="formula-box teal">
+            <div class="formula-caption">束縛力も知りたいとき：ラグランジュの未定乗数法</div>
+            <div class="formula-math">
+              $$\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = \sum_{\alpha} \lambda_\alpha(t)\frac{\partial f_\alpha}{\partial q_i}$$
+            </div>
+            <p class="formula-note">
+              束縛条件 $f_\alpha(q) = 0$ を未定乗数 $\lambda_\alpha(t)$ で組み込むと、右辺がそのまま一般化束縛力 $Q_i^{(\text{束縛})}$ を与えます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Worked Examples Interactive Tabs -->
+        <h3 class="sub-heading">実践演習：4つの王道モデルをラグランジアンで完全導出</h3>
+        <div class="tab-bar" id="lagrange-ex-tabs" role="tablist" aria-label="ラグランジュ導出モデル選択"></div>
+        <div class="card" id="lagrange-ex-stage"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (Mid-page Native PR Card)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div>
+            <div class="sponsor-head">
+              <img class="sponsor-logo" src="./assets/hisator-logo.png" width="52" height="52" alt="HisatorNotebook アプリアイコン" decoding="async" />
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                  <span class="sponsor-pr-badge">PR · 広告</span>
+                  <span class="sponsor-meta-text">Windows 10/11 ・ Android 対応 ・ 30言語</span>
+                </div>
+                <strong style="font-size:0.96rem;">HisatorNotebook — マップもノートも動画も 1 つに</strong>
+              </div>
+            </div>
+            <h3>解析力学の数式ノートも、PDF教科書も、講義動画も 1 つのワークスペースで。</h3>
+            <p>
+              マインドマップで物理の体系（最小作用 → ラグランジュ → ネーター → ハミルトン）を階層整理しながら、2×2の4画面分割でPDF書き込み・Markdownメモ・広告なしの動画学習・3大AI（ChatGPT / Gemini / Claude）を同時活用できるオールインワン・ノートアプリです。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ＆全体ミニマップ</li>
+              <li>PDF直接ペン書き込み＆Office編集</li>
+              <li>2分割・4画面分割ワークスペース</li>
+              <li>広告なしの集中動画プレイヤー</li>
+              <li>3大AI＆317資格試験対策パネル</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta-col">
+            <a
+              class="btn btn-warm"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-domain-note">hisator-notebook.com（無料版あり）</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 4: Symmetry & Noether's Theorem
+         ==================================================================== -->
+    <section class="chapter alt-band" id="noether">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · SYMMETRY &amp; CONSERVATION</p>
+          <h2 class="chapter-title">対称性とネーターの定理 — 保存則の真の正体</h2>
+          <p class="chapter-intro">
+            なぜエネルギー、運動量、角運動量、そして電荷は保存するのでしょうか？ 1918年、数学者<strong>エミー・ネーター（Emmy Noether）</strong>は物理学史上屈指の美しい定理を証明しました。保存則は偶然のルールではなく、<strong>「自然法則が持つ連続的な対称性」の必然的な帰結</strong>だったのです。
+          </p>
+        </div>
+
+        <div class="formula-box teal" style="margin-bottom:28px;">
+          <div class="formula-caption">ネーターの定理（連続対称性から生まれる保存量）</div>
+          <div class="formula-math">
+            $$\delta q_i = \varepsilon\,\xi_i(q, t), \quad \delta L = \varepsilon\frac{dF}{dt} \quad\Longrightarrow\quad Q = \sum_{i=1}^{n} \frac{\partial L}{\partial \dot{q}_i}\,\xi_i - F = \text{const.}$$
+          </div>
+          <p class="formula-note">
+            微小変換に対して作用 $S$ が不変（ラグランジアンの変化が全時間微分のみ）であれば、ネーター・チャージ $Q$ は運動方程式に沿って厳密に時間不変（$\frac{dQ}{dt} = 0$）になります。
+          </p>
+        </div>
+
+        <div class="noether-grid">
+          <div class="noether-list" id="noether-list" role="tablist" aria-label="対称性と保存則の対応選択"></div>
+          <div class="noether-detail-card" id="noether-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 5: Hamiltonian Mechanics, Phase Space & Liouville's Theorem
+         ==================================================================== -->
+    <section class="chapter" id="hamiltonian">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · HAMILTONIAN MECHANICS &amp; PHASE SPACE</p>
+          <h2 class="chapter-title">ハミルトン力学と位相空間 — 運動を「非圧縮な流れ」として観る</h2>
+          <p class="chapter-intro">
+            ラグランジュ力学の変数 $(q, \dot{q})$ を、<strong>ルジャンドル変換</strong>によって $(q, p)$（位置と運動量）へ対等に入れ替えると、力学はまったく新しい幾何学的姿——<strong>位相空間（Phase Space）の中の流れ</strong>——を現します。
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="formula-box">
+            <div class="formula-caption">ルジャンドル変換（ハミルトニアンの定義）</div>
+            <div class="formula-math">
+              $$H(q, p, t) = \sum_{i=1}^{n} p_i \dot{q}_i - L(q, \dot{q}, t)$$
+            </div>
+            <p class="formula-note">
+              全微分 $dH = \sum_i (\dot{q}_i dp_i - \dot{p}_i dq_i) - \frac{\partial L}{\partial t}dt$ を比較することで、速度 $\dot{q}$ が消去され、座標 $q$ と運動量 $p$ の対称な世界へ移行します。時間依存のない標準系では $H = T + V$（全エネルギー）に一致します。
+            </p>
+          </div>
+          <div class="formula-box vermilion">
+            <div class="formula-caption">ハミルトンの正準方程式（Canonical Equations）</div>
+            <div class="formula-math">
+              $$\dot{q}_i = +\frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial q_i}$$
+            </div>
+            <p class="formula-note">
+              $n$ 本の2階微分方程式が、見事な反対称構造をもつ $2n$ 本の1階微分方程式になります。位相空間内の各点 $(q, p)$ に速度ベクトル $(\dot{q}, \dot{p})$ が一意に定まり、異なる軌道同士は決して交差しません。
+            </p>
+          </div>
+        </div>
+
+        <div class="formula-box teal" style="margin-bottom:26px;">
+          <div class="formula-caption">リウヴィルの定理（位相体積の保存）</div>
+          <div class="formula-math">
+            $$\nabla\cdot \mathbf{v}_{\text{phase}} = \sum_{i=1}^{n}\left(\frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i}\right) = \sum_{i=1}^{n}\left(\frac{\partial^2 H}{\partial q_i \partial p_i} - \frac{\partial^2 H}{\partial p_i \partial q_i}\right) = 0$$
+          </div>
+          <p class="formula-note">
+            ハミルトン流の発散は恒等的にゼロ！ つまり位相空間の初期条件の「塊（状態アンサンブル）」は、非線形な流れによってどれほど細長く引き伸ばされても、<strong>その体積（2次元なら面積）が厳密に一定</strong>に保たれます。
+          </p>
+        </div>
+
+        <!-- Interactive Phase Space & Liouville Visualizer -->
+        <div class="sim-panel">
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <h3>インタラクティブ実験 2：位相空間 ＆ リウヴィルの定理ビジュアライザー</h3>
+              <p id="phase-system-formula">H(q, p) = p²/2 − cos q</p>
+            </div>
+            <div class="tab-bar" style="margin:0;">
+              <button type="button" class="tab-btn btn-xs" data-phase-sys="harmonic">調和振動子</button>
+              <button type="button" class="tab-btn btn-xs active" data-phase-sys="pendulum">大振幅単振り子</button>
+              <button type="button" class="tab-btn btn-xs" data-phase-sys="duffing">二重井戸ポテンシャル</button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-stage">
+              <canvas class="sim-canvas tall" id="phase-canvas" aria-label="位相空間とリウヴィル流体パッチのシミュレーション"></canvas>
+              <div class="sim-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>リウヴィル領域（位相流体パッチ）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>セパラトリクス（境界臨界軌道）</span>
+                <span class="legend-item">キャンバスをクリックすると任意の初期条件 $(q_0, p_0)$ から軌道を追加できます</span>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <label class="toggle-row" for="phase-liouville-chk">
+                <span>リウヴィル領域（面積保存パッチ）を表示</span>
+                <input type="checkbox" id="phase-liouville-chk" checked />
+              </label>
+
+              <div class="metrics-grid">
+                <div class="metric-tile teal-highlight">
+                  <span class="metric-tile-label">現在のパッチ面積 $A(t)$</span>
+                  <span class="metric-tile-value" id="phase-area-now">--</span>
+                </div>
+                <div class="metric-tile teal-highlight">
+                  <span class="metric-tile-label">初期面積比 $A(t)/A(0)$</span>
+                  <span class="metric-tile-value" id="phase-area-ratio">100.00%</span>
+                </div>
+              </div>
+
+              <div class="control-btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="phase-pause-btn">一時停止</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="phase-reset-btn">初期パッチを再配置</button>
+              </div>
+
+              <div class="sim-explain">
+                <strong>注目ポイント：</strong>「大振幅単振り子」や「二重井戸」を選ぶと、緑色の円形パッチが激しいせん断で細長いリボン状に引き伸ばされていきます。それでも右上の<strong>面積比が 100.00% 付近で保たれ続ける</strong>のがリウヴィルの定理であり、このシミュレーターは面積保存を守る<strong>シンプレクティック積分器（Velocity Verlet法）</strong>で計算しています。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 6: Interactive Analytical Mechanics Lab (3 Full Simulators)
+         ==================================================================== -->
+    <section class="chapter alt-band" id="lab">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · INTERACTIVE MECHANICS LAB</p>
+          <h2 class="chapter-title">動く解析力学実験室 — カオス・有効ポテンシャル・基準振動</h2>
+          <p class="chapter-intro">
+            解析力学で導かれた方程式をリアルタイムで数値積分し、数式だけでは見えない非線形現象・保存則・対角化の美しさを3つの実験室で体感してください。
+          </p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="実験室タブ">
+          <button type="button" class="tab-btn active" data-lab-tab="double">ラボ A：二重振り子とカオス</button>
+          <button type="button" class="tab-btn" data-lab-tab="kepler">ラボ B：ケプラー問題と有効ポテンシャル</button>
+          <button type="button" class="tab-btn" data-lab-tab="coupled">ラボ C：連成振動子と規準座標</button>
+        </div>
+
+        <!-- LAB A: Double Pendulum -->
+        <div class="sim-panel" data-lab-panel="double">
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <h3>ラボ A：二重振り子 — 決定論的カオスとエネルギー厳密保存</h3>
+              <p>ラグランジュ方程式を4次ルンゲ＝クッタ法（RK4）で高精度積分。エネルギー $E = T + V$ の保存と初期値鋭敏性を同時に観察します。</p>
+            </div>
+            <div class="control-btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="dp-pause-btn">一時停止</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="dp-reset-btn">再スタート</button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-stage">
+              <div class="sim-dual-canvas">
+                <canvas id="lab-dp-canvas" aria-label="二重振り子シミュレーション"></canvas>
+                <canvas id="lab-dp-graph" aria-label="運動エネルギー・位置エネルギー・全エネルギー・ラグランジアンのグラフ"></canvas>
+              </div>
+              <div class="sim-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>$T$（運動エネルギー）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-amber);"></span>$V$（ポテンシャル）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>$E = T + V$（保存量！）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>$L = T - V$（ラグランジアン）</span>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <label class="toggle-row" for="dp-chaos-chk">
+                <span>バタフライ効果比較（$\Delta\theta_1 = 0.001\,\text{rad}$ 差の2体）</span>
+                <input type="checkbox" id="dp-chaos-chk" checked />
+              </label>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dp-m2">下のおもり質量 $m_2$（$m_1 = 1.0\,\text{kg}$）</label>
+                  <span class="control-val" id="dp-m2-val">1.0 kg</span>
+                </div>
+                <input type="range" id="dp-m2" min="0.4" max="2.5" step="0.1" value="1.0" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dp-th1">初期角度 $\theta_1$</label>
+                  <span class="control-val" id="dp-th1-val">125°</span>
+                </div>
+                <input type="range" id="dp-th1" min="20" max="175" step="5" value="125" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dp-th2">初期角度 $\theta_2$</label>
+                  <span class="control-val" id="dp-th2-val">145°</span>
+                </div>
+                <input type="range" id="dp-th2" min="15" max="175" step="5" value="145" />
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile">
+                  <span class="metric-tile-label">運動エネルギー $T$</span>
+                  <span class="metric-tile-value" id="dp-out-t">--</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile-label">位置エネルギー $V$</span>
+                  <span class="metric-tile-value" id="dp-out-v">--</span>
+                </div>
+                <div class="metric-tile teal-highlight">
+                  <span class="metric-tile-label">全エネルギー $E$</span>
+                  <span class="metric-tile-value" id="dp-out-e">--</span>
+                </div>
+                <div class="metric-tile highlight">
+                  <span class="metric-tile-label">ラグランジアン $L$</span>
+                  <span class="metric-tile-value" id="dp-out-l">--</span>
+                </div>
+              </div>
+
+              <div class="sim-explain">
+                朱色と緑の振り子は初期角度がたった <strong>0.06°</strong> しか違わないのに、数秒でまったく異なる軌道へ分かれます。それでも右グラフの緑線 $E = T + V$ は寸分違わず水平を保ちます！
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB B: Kepler Effective Potential & Bertrand's Theorem -->
+        <div class="sim-panel" data-lab-panel="kepler" hidden>
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <h3>ラボ B：ケプラー問題・有効ポテンシャル $V_{\text{eff}}(r)$ ＆ ベルトランの定理</h3>
+              <p>循環座標 $\theta$ から生まれる角運動量保存 $\ell = r^2\dot{\theta}$ により、2次元軌道が1次元の「ポテンシャルの谷の往復」に還元されます。</p>
+            </div>
+            <div class="control-btn-row">
+              <button type="button" class="btn btn-secondary btn-xs" data-kepler-preset="circle">円軌道</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-kepler-preset="ellipse">楕円軌道</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-kepler-preset="precess">歳差運動 (n=1.12)</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-kepler-preset="hyperbola">双曲線</button>
+              <button type="button" class="btn btn-primary btn-xs" id="kepler-reset-btn">リセット</button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-stage">
+              <div class="sim-dual-canvas">
+                <canvas id="lab-kepler-orbit" aria-label="2次元惑星軌道シミュレーション"></canvas>
+                <canvas id="lab-kepler-pot" aria-label="有効ポテンシャル曲線と動径位置"></canvas>
+              </div>
+              <div class="sim-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>軌道 / 有効ポテンシャル $V_{\text{eff}}(r) = -\frac{\mu}{r^n} + \frac{\ell^2}{2r^2}$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>全エネルギー $E$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>現在の動径 $r(t)$</span>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="kepler-v0">初期接線速度 $v_0$（角運動量 $\ell = r_0 v_0$）</label>
+                  <span class="control-val" id="kepler-v0-val">1.15</span>
+                </div>
+                <input type="range" id="kepler-v0" min="0.70" max="2.30" step="0.02" value="1.15" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="kepler-pow">ポテンシャル指数 $n$（万有引力は $n = 1.00$）</label>
+                  <span class="control-val" id="kepler-pow-val">1.00</span>
+                </div>
+                <input type="range" id="kepler-pow" min="0.75" max="1.25" step="0.01" value="1.00" />
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile teal-highlight">
+                  <span class="metric-tile-label">保存角運動量 $\ell$</span>
+                  <span class="metric-tile-value" id="kepler-out-l">--</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile-label">全エネルギー $E$</span>
+                  <span class="metric-tile-value" id="kepler-out-e">--</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile-label">現在の動径 $r$</span>
+                  <span class="metric-tile-value" id="kepler-out-r">--</span>
+                </div>
+                <div class="metric-tile highlight">
+                  <span class="metric-tile-label">軌道の分類</span>
+                  <span class="metric-tile-value" style="font-size:0.8rem;" id="kepler-out-type">--</span>
+                </div>
+              </div>
+
+              <div class="sim-explain">
+                <strong>ベルトランの定理を体感：</strong>$n = 1.00$（逆2乗力）のとき楕円軌道はピタリと閉じますが、$n$ をわずか $1.08$ や $0.92$ にずらすだけで楕円の長軸が回転（歳差運動）し花模様を描きます！
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB C: Coupled Oscillators & Normal Coordinates -->
+        <div class="sim-panel" data-lab-panel="coupled" hidden>
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <h3>ラボ C：連成振動子 — 座標変換（規準座標）が複雑さを消し去る瞬間</h3>
+              <p>結合バネで絡み合った $(x_1, x_2)$ の運動も、規準座標 $Q_+ = \frac{x_1+x_2}{\sqrt{2}},\; Q_- = \frac{x_1-x_2}{\sqrt{2}}$ へ変換すると独立な2つの単振動へ見事に分解されます。</p>
+            </div>
+            <div class="control-btn-row">
+              <button type="button" class="btn btn-secondary btn-xs" data-coupled-preset="inphase">同位相モード ($Q_+$)</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-coupled-preset="outphase">逆位相モード ($Q_-$)</button>
+              <button type="button" class="btn btn-primary btn-xs" data-coupled-preset="beat">うなり（片方だけ引く）</button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-stage">
+              <div class="sim-dual-canvas">
+                <canvas id="lab-coupled-phys" aria-label="2質点3バネの連成振動シミュレーション"></canvas>
+                <canvas id="lab-coupled-wave" aria-label="元の座標と規準座標の波形比較"></canvas>
+              </div>
+              <div class="sim-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>$x_1$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>$x_2$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>$Q_+$（同位相規準座標）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-amber);"></span>$Q_-$（逆位相規準座標）</span>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="coupled-kc">中央の結合バネ定数 $k_c$</label>
+                  <span class="control-val" id="coupled-kc-val">0.45</span>
+                </div>
+                <input type="range" id="coupled-kc" min="0.10" max="2.50" step="0.05" value="0.45" />
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile teal-highlight">
+                  <span class="metric-tile-label">同位相振動数 $\omega_+ = \sqrt{k}$</span>
+                  <span class="metric-tile-value" id="coupled-out-w1">--</span>
+                </div>
+                <div class="metric-tile highlight">
+                  <span class="metric-tile-label">逆位相振動数 $\omega_- = \sqrt{k+2k_c}$</span>
+                  <span class="metric-tile-value" id="coupled-out-w2">--</span>
+                </div>
+              </div>
+
+              <div class="formula-box" style="margin:0;padding:12px 14px;">
+                <div class="formula-caption">対角化されたラグランジアン</div>
+                <div class="formula-math" style="font-size:0.95rem;">
+                  $$L = \frac{1}{2}(\dot{Q}_+^2 - \omega_+^2 Q_+^2) + \frac{1}{2}(\dot{Q}_-^2 - \omega_-^2 Q_-^2)$$
+                </div>
+              </div>
+
+              <div class="sim-explain">
+                「うなり」モードでは上段の $x_1, x_2$ の間でエネルギーが行き来して複雑に見えますが、下段の規準座標 $(Q_+, Q_-)$ は<strong>最初から最後まで一定の振幅で揺れる単純なサイン波</strong>です！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 7: Poisson Bracket, Canonical Transformations, Modern Physics & Pitfalls
+         ==================================================================== -->
+    <section class="chapter" id="advanced">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · ADVANCED FORMALISM &amp; MODERN PHYSICS</p>
+          <h2 class="chapter-title">正準変換・ポアソン括弧・ハミルトン–ヤコビ理論、そして現代物理へ</h2>
+          <p class="chapter-intro">
+            ハミルトン力学のさらなる発展形は、単なる古典力学の計算技法を超え、20世紀に誕生した<strong>量子力学・一般相対性理論・素粒子論</strong>へと一本の道で直結しています。
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:30px;">
+          <article class="card">
+            <span class="card-tag">代数構造</span>
+            <h3>ポアソン括弧と時間発展の普遍式</h3>
+            <p>位相空間上の2つの物理量 $f(q,p), g(q,p)$ に対して次を定義します：</p>
+            <div class="formula-box" style="margin:12px 0;">
+              <div class="formula-math">
+                $$\{f, g\} \equiv \sum_{i=1}^{n}\left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right)$$
+              </div>
+            </div>
+            <p style="font-size:0.9rem;">
+              任意の物理量 $f$ の時間変化は $\frac{df}{dt} = \{f, H\} + \frac{\partial f}{\partial t}$ と1行で書け、$\{f, H\} = 0$ が保存則の必要十分条件になります。特に基本括弧は $\{q_i, p_j\} = \delta_{ij}$ です。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag vermilion">幾何構造</span>
+            <h3>正準変換とハミルトン–ヤコビ方程式</h3>
+            <p>座標と運動量を混ぜて変換 $(q, p) \to (Q, P)$ しても正準方程式の形を保つ変換が<strong>正準変換</strong>です。変換後のハミルトニアンを $K = 0$ にする特別な母関数 $S(q, P, t)$ を求めると：</p>
+            <div class="formula-box vermilion" style="margin:12px 0;">
+              <div class="formula-math">
+                $$H\!\left(q_1, \dots, q_n, \frac{\partial S}{\partial q_1}, \dots, \frac{\partial S}{\partial q_n}, t\right) + \frac{\partial S}{\partial t} = 0$$
+              </div>
+            </div>
+            <p style="font-size:0.9rem;">
+              これは幾何光学における波面の伝播方程式（アイコナール方程式）と瓜二つであり、シュレーディンガーが<strong>波動力学（シュレーディンガー方程式）</strong>を着想する直接の引き金となりました。
+            </p>
+          </article>
+        </div>
+
+        <!-- 4 Bridges to Modern Physics -->
+        <h3 class="sub-heading">解析力学が現代物理学へ繋がる4つの架け橋</h3>
+        <div class="grid-4" style="margin-bottom:44px;">
+          <article class="bridge-card">
+            <span class="bridge-flow">POISSON → QUANTUM</span>
+            <h3>正準量子化</h3>
+            <p style="font-size:0.86rem;">
+              ディラックは古典のポアソン括弧を演算子の交換子へ置き換える対応 $\{A, B\} \to \frac{1}{i\hbar}[\hat{A}, \hat{B}]$ を発見。ハイゼンベルク方程式と不確定性原理が直ちに現れます。
+            </p>
+          </article>
+          <article class="bridge-card">
+            <span class="bridge-flow">ACTION → PATH INTEGRAL</span>
+            <h3>ファインマン経路積分</h3>
+            <p style="font-size:0.86rem;">
+              量子粒子はあらゆる経路を位相因子 $e^{iS/\hbar}$ で同時に通過します。$\hbar \to 0$ 極限で位相が打ち消し合わず生き残る経路こそ、停留作用 $\delta S = 0$ の古典軌道です。
+            </p>
+          </article>
+          <article class="bridge-card">
+            <span class="bridge-flow">NOETHER → STANDARD MODEL</span>
+            <h3>素粒子標準模型・ゲージ理論</h3>
+            <p style="font-size:0.86rem;">
+              電磁気力・弱い力・強い力はすべて $SU(3) \times SU(2) \times U(1)$ の局所ゲージ対称性を満たすラグランジアン密度 $\mathcal{L}$ から統一的に導かれます。
+            </p>
+          </article>
+          <article class="bridge-card">
+            <span class="bridge-flow">VARIATION → RELATIVITY</span>
+            <h3>一般相対性理論</h3>
+            <p style="font-size:0.86rem;">
+              時空の計量 $g_{\mu\nu}$ に対するアインシュタイン–ヒルベルト作用 $S = \int R\sqrt{-g}\,d^4x$ の変分 $\delta S = 0$ から、重力場のアインシュタイン方程式が導出されます。
+            </p>
+          </article>
+        </div>
+
+        <!-- 6 Common Pitfalls -->
+        <h3 class="sub-heading">学習者がつまずきやすい「解析力学の6つの誤解」</h3>
+        <div class="grid-3" id="pitfalls-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 8: Quiz (16 Questions) & Glossary (30 Terms)
+         ==================================================================== -->
+    <section class="chapter alt-band" id="quiz-glossary">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 08 · PRACTICE &amp; GLOSSARY</p>
+          <h2 class="chapter-title">理解度チェック4択クイズ ＆ 解析力学用語ミニ辞書</h2>
+          <p class="chapter-intro">
+            ここまでの内容を全16問の4択クイズで確認してみましょう。気になる概念は下の用語辞書（全30語）からすぐに検索できます。
+          </p>
+        </div>
+
+        <!-- Quiz -->
+        <div style="margin-bottom:46px;">
+          <div class="tab-bar" id="quiz-cat-tabs" role="tablist" aria-label="クイズ分野選択">
+            <button type="button" class="tab-btn active" data-qcat="all">全分野（16問）</button>
+            <button type="button" class="tab-btn" data-qcat="lagrange">変分・ラグランジュ</button>
+            <button type="button" class="tab-btn" data-qcat="noether">対称性・ネーター</button>
+            <button type="button" class="tab-btn" data-qcat="hamilton">ハミルトン・位相空間</button>
+            <button type="button" class="tab-btn" data-qcat="advanced">発展・現代物理</button>
+          </div>
+          <div class="quiz-box" id="quiz-stage"></div>
+        </div>
+
+        <!-- Glossary -->
+        <div id="glossary">
+          <div class="glossary-toolbar">
+            <div>
+              <h3 style="font-size:1.32rem;">解析力学用語ミニ辞書（全30語）</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;" id="glossary-count-label">30語を表示中</p>
+            </div>
+            <div class="glossary-search">
+              <label class="sr-only" for="glossary-filter-input">用語を検索</label>
+              <input
+                class="input-field"
+                type="search"
+                id="glossary-filter-input"
+                placeholder="用語を検索（例：ラグランジアン、ネーター、位相空間…）"
+              />
+            </div>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="46" height="46" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem;color:var(--text-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>学んだ解析力学を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF書き込み・広告なし動画学習・3大AI・4画面分割を1つに統合。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       Site Footer with Live Visitor Counter Panel
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">解析力学アトラス</span>
+              <span class="brand-sub">Analytical Mechanics Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            最小作用の原理からラグランジュ力学、ネーターの定理、ハミルトン力学、位相空間、現代物理への接続までを、動く物理シミュレーションと図解でわかりやすくまとめた無料学習Webサイトです。
+          </p>
+        </div>
+
+        <!-- Visitor Counter Panel -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 解析力学アトラス (Analytical Mechanics Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/analytical-mechanics" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="search-modal">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="global-search-input" id="search-modal-label">サイト内を検索</label>
+        <input type="text" id="global-search-input" placeholder="章・定理・用語を検索（例：ネーター、最小作用、位相空間、ポアソン括弧…）" autocomplete="off" />
+        <button type="button" class="icon-btn" id="close-search-btn" style="height:28px;padding:0 8px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./simulations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
