@@ -212,7 +212,7 @@
           <div class="formula-math">${ex.lagrangian}</div>
         </div>
         <div style="margin:18px 0 14px;">${stepsHtml}</div>
-        <div class="sim-explain"><strong>解析力学の醍醐味：</strong>${ex.takeaway}</div>
+        <div class="sim-explain"><strong>要点：</strong>${ex.takeaway}</div>
       `;
       renderMath(stage);
     }
@@ -326,16 +326,16 @@
         const total = questions.length;
         const pct = Math.round((score / total) * 100);
         let rank = "解析力学の見習い";
-        let comment = "変分法や各章のシミュレーターを動かしてから再挑戦してみましょう！";
+        let comment = "変分法や各章のシミュレーターで復習してから再挑戦";
         if (pct === 100) {
           rank = "解析力学グランドマスター";
-          comment = "全問正解！ラグランジュからハミルトン、そして現代物理への道筋まで完璧な理解です。";
+          comment = "全問正解。ラグランジュからハミルトン、現代物理への道筋まで理解している";
         } else if (pct >= 75) {
           rank = "位相空間の熟練航海士";
-          comment = "素晴らしい理解度です！一般化座標・対称性・正準形式の勘所をしっかり掴んでいます。";
+          comment = "高得点。一般化座標・対称性・正準形式の要点を掴んでいる";
         } else if (pct >= 50) {
           rank = "変分原理の探求者";
-          comment = "基礎はバッチリです。間違えた分野の章をもう一度振り返ると一気に定着します。";
+          comment = "基礎は理解している。間違えた分野の章を振り返ると定着する";
         }
 
         quizStage.innerHTML = `
@@ -464,7 +464,7 @@
               </article>`
               )
               .join("")
-          : `<p style="grid-column:1/-1;color:var(--text-muted);padding:16px 0;">該当する用語が見つかりませんでした。</p>`;
+          : `<p style="grid-column:1/-1;color:var(--text-muted);padding:16px 0;">該当する用語なし</p>`;
         renderMath(glossaryGrid);
       }
 
@@ -531,7 +531,7 @@
             </a>`
             )
             .join("")
-        : `<p style="padding:18px;color:var(--text-muted);font-size:0.9rem;">「${escapeHtml(query)}」に一致する項目は見つかりませんでした。</p>`;
+        : `<p style="padding:18px;color:var(--text-muted);font-size:0.9rem;">「${escapeHtml(query)}」に一致する項目なし</p>`;
     }
 
     if (openBtn) openBtn.addEventListener("click", openModal);

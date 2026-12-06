@@ -617,7 +617,7 @@ window.AM_SIMS = (() => {
 
         ctx.fillStyle = pal.muted;
         ctx.font = '11px "Noto Sans JP", sans-serif';
-        ctx.fillText("ドラッグして仮想軌道を曲げることもできます", padL + 8, padT + 6);
+        ctx.fillText("ドラッグでも仮想軌道を曲げられる", padL + 8, padT + 6);
       }
 
       // --- Right canvas: Action S(a1) parabola ---
@@ -1805,7 +1805,7 @@ window.AM_SIMS = (() => {
         ctx.fillStyle = pal.muted;
         ctx.font = '10.5px "JetBrains Mono", monospace';
         ctx.fillText("元の座標 x₁(青), x₂(朱) — 複雑なうなり", padL, 16);
-        ctx.fillText("規準座標 Q₊(緑), Q₋(琥珀) — 独立な単振動に分離！", padL, h * 0.52 + 16);
+        ctx.fillText("規準座標 Q₊(緑), Q₋(琥珀) — 独立な単振動に分離", padL, h * 0.52 + 16);
       }
     }
 

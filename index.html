@@ -6,12 +6,12 @@
   <title>解析力学アトラス — 見て・動かして・本質がわかる解析力学入門ガイド</title>
   <meta
     name="description"
-    content="一般化座標・最小作用の原理・オイラー＝ラグランジュ方程式・ネーターの定理・ハミルトン力学・位相空間とリウヴィルの定理・ポアソン括弧まで。高精度の物理シミュレーションと図解・4択クイズ・用語辞典で直感的に学べる解析力学の総合Webガイド。"
+    content="一般化座標・最小作用の原理・オイラー＝ラグランジュ方程式・ネーターの定理・ハミルトン力学・位相空間とリウヴィルの定理・ポアソン括弧までを、物理シミュレーション・図解・4択クイズ・用語辞典で学ぶ解析力学ガイド"
   />
   <meta property="og:title" content="解析力学アトラス — 見て・動かして・本質がわかる解析力学入門ガイド" />
   <meta
     property="og:description"
-    content="力ではなく『作用』で世界を読む。最小作用の経路変分・位相空間とリウヴィルの定理・二重振り子カオス・ケプラー有効ポテンシャル・連成振動子ラボ・クイズ16問＆用語辞書30語を搭載。"
+    content="最小作用の経路変分・位相空間とリウヴィルの定理・二重振り子カオス・ケプラー有効ポテンシャル・連成振動子ラボ・クイズ16問＆用語辞書30語"
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pg-darksan.github.io/analytical-mechanics/" />
@@ -130,9 +130,9 @@
         <div class="hero-grid">
           <div>
             <p class="hero-kicker">INTERACTIVE GUIDE TO ANALYTICAL MECHANICS</p>
-            <h1 class="hero-title">力ではなく「作用」で<br />自然界の法則を読む。</h1>
+            <h1 class="hero-title">力ではなく「作用」で<br />自然界の法則を読む</h1>
             <p class="hero-lead">
-              ニュートン力学のベクトル方程式から、スカラーのエネルギーと<strong>「最小作用の原理」</strong>へ。座標系の呪縛から解放され、量子力学・相対性理論・素粒子論すべての共通言語となった解析力学を、<strong>動かして確かめる物理シミュレーション</strong>と丁寧な導出で解き明かします。
+              ニュートン力学のベクトル方程式から、スカラーのエネルギーと<strong>「最小作用の原理」</strong>へ。座標系によらず、量子力学・相対性理論・素粒子論の共通言語となった解析力学を、<strong>動かして確かめる物理シミュレーション</strong>と導出で解説
             </p>
             <div class="hero-cta-row">
               <a class="btn btn-primary" href="#overview">第1章から体系的に学ぶ</a>
@@ -232,7 +232,7 @@
           <p class="chapter-eyebrow">CHAPTER 01 · PARADIGM SHIFT</p>
           <h2 class="chapter-title">ニュートン力学から解析力学へ — なぜ新しい力学が必要なのか？</h2>
           <p class="chapter-intro">
-            高校や大学初年次で学ぶニュートン力学 $\mathbf{F} = m\mathbf{a}$ は極めて強力ですが、振り子の張力や動く斜面からの垂直抗力など「運動の結果としてはじめて決まる<strong>束縛力</strong>」や、極座標・回転座標系での複雑なベクトル微分が立ちはだかります。18〜19世紀にオイラー、ラグランジュ、ハミルトンが築いた解析力学は、<strong>「力（ベクトル）」ではなく「エネルギー（スカラー）」と「変分原理」</strong>を土台に置くことで、この壁を一挙に突破しました。
+            高校や大学初年次で学ぶニュートン力学 $\mathbf{F} = m\mathbf{a}$ は強力だが、振り子の張力や動く斜面からの垂直抗力など「運動の結果としてはじめて決まる<strong>束縛力</strong>」や、極座標・回転座標系での複雑なベクトル微分が壁になる。18〜19世紀にオイラー、ラグランジュ、ハミルトンが築いた解析力学は、<strong>「力（ベクトル）」ではなく「エネルギー（スカラー）」と「変分原理」</strong>を土台に置き、この壁を越えた
           </p>
         </div>
 
@@ -241,21 +241,21 @@
             <span class="card-tag">突破点 1</span>
             <h3>束縛力を書かずに解ける</h3>
             <p>
-              レールの上を滑る質点や二重振り子では、束縛力（垂直抗力や張力）は運動の方向と常に垂直で仕事をしません（ダランベールの原理）。<strong>一般化座標</strong>を自由度の数だけ選べば、未知の束縛力を一度も式に書かずに運動方程式が得られます。
+              レールの上を滑る質点や二重振り子では、束縛力（垂直抗力や張力）は運動の方向と常に垂直で仕事をしない（ダランベールの原理）。<strong>一般化座標</strong>を自由度の数だけ選べば、未知の束縛力を式に書かずに運動方程式が得られる
             </p>
           </article>
           <article class="card">
             <span class="card-tag vermilion">突破点 2</span>
             <h3>どんな座標でも同じ形（共変性）</h3>
             <p>
-              直交座標 $(x, y, z)$ でも極座標 $(r, \theta)$ でも動く斜面の座標 $(X, s)$ でも、基本方程式 $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = 0$ の形は一切変わりません。遠心力やコリオリ力も自動計算されます。
+              直交座標 $(x, y, z)$ でも極座標 $(r, \theta)$ でも動く斜面の座標 $(X, s)$ でも、基本方程式 $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = 0$ の形は変わらない。遠心力やコリオリ力も自動で出る
             </p>
           </article>
           <article class="card">
             <span class="card-tag teal">突破点 3</span>
             <h3>現代物理学すべての共通言語</h3>
             <p>
-              「力」という概念は量子力学や一般相対性理論では主役から退きますが、<strong>ラグランジアン・作用・ハミルトニアン・対称性</strong>はそのまま場の量子論・素粒子標準模型・宇宙論の心臓部として生き続けています。
+              「力」は量子力学や一般相対性理論では主役から退くが、<strong>ラグランジアン・作用・ハミルトニアン・対称性</strong>は場の量子論・素粒子標準模型・宇宙論の中心として使われ続けている
             </p>
           </article>
         </div>
@@ -310,7 +310,7 @@
         <!-- Interactive DOF Explorer -->
         <h3 class="sub-heading">インタラクティブ図解：自由度と一般化座標エクスプローラー</h3>
         <p style="margin-bottom:16px;font-size:0.94rem;">
-          モデルを切り替えて、「直交座標の変数の数 − 束縛条件の数 ＝ 真の自由度」という一般化座標の威力を確かめてみましょう。
+          モデルを切り替えて「直交座標の変数の数 − 束縛条件の数 ＝ 真の自由度」を確かめる
         </p>
         <div class="tab-bar" id="dof-tabs" role="tablist" aria-label="力学モデル選択"></div>
         <div class="card" id="dof-stage"></div>
@@ -326,7 +326,7 @@
           <p class="chapter-eyebrow">CHAPTER 02 · PRINCIPLE OF STATIONARY ACTION</p>
           <h2 class="chapter-title">最小作用の原理と変分法 — 自然は「最も節約できる経路」を選ぶ</h2>
           <p class="chapter-intro">
-            ボールを真上に投げ上げると、なぜ決まった放物線を描くのでしょうか？ ニュートン力学は「毎瞬間、重力が速度を少しずつ変えるから（局所的・因果的視点）」と答えます。一方、解析力学は驚くほど異なる答えを返します——<strong>「始点と終点を結ぶ無数の可能な経路の中で、『作用 $S$』が停留（多くの場合最小）になる1本の経路を自然が選ぶから（大域的視点）」</strong>。
+            ボールを真上に投げ上げると決まった放物線を描く。その理由をニュートン力学は「毎瞬間、重力が速度を少しずつ変えるから（局所的・因果的視点）」、解析力学は<strong>「始点と終点を結ぶ無数の可能な経路の中で、『作用 $S$』が停留（多くの場合最小）になる1本の経路を自然が選ぶから（大域的視点）」</strong>と答える
           </p>
         </div>
 
@@ -336,7 +336,7 @@
             $$S[q] = \int_{t_1}^{t_2} L\bigl(q(t), \dot{q}(t), t\bigr)\,dt, \qquad \delta S = 0$$
           </div>
           <p class="formula-note">
-            $L = T - V$ は「運動エネルギー − ポテンシャルエネルギー」。もし $T + V$ なら保存量（定数）なので面白くありませんが、<strong>引き算 $T - V$</strong> を時間積分すると「急激にスピードを出して $T$ を大きくしすぎる無駄」と「低い位置にとどまって $-V$ を増やす無駄」の絶妙なバランス点で真の軌道が選ばれるのです！
+            $L = T - V$ は「運動エネルギー − ポテンシャルエネルギー」。もし $T + V$ なら保存量（定数）で意味がないが、<strong>引き算 $T - V$</strong> を時間積分すると「急激にスピードを出して $T$ を大きくしすぎる無駄」と「低い位置にとどまって $-V$ を増やす無駄」のバランス点で真の軌道が選ばれる
           </p>
         </div>
 
@@ -345,7 +345,7 @@
           <div class="sim-header">
             <div class="sim-title-group">
               <h3>インタラクティブ実験 1：放物運動の経路変分と作用 $S$ の最小化</h3>
-              <p>質量 $m=1\,\text{kg}$ のボールを $t=0$ に $y=0$ から投げ上げ、$t=2\,\text{s}$ に $y=0$ へ戻す仮想経路 $y(t) = y_{\text{true}}(t) + \alpha_1\sin(\frac{\pi t}{T}) + \alpha_2\sin(\frac{2\pi t}{T})$ を試してみましょう。</p>
+              <p>質量 $m=1\,\text{kg}$ のボールを $t=0$ に $y=0$ から投げ上げ、$t=2\,\text{s}$ に $y=0$ へ戻す仮想経路 $y(t) = y_{\text{true}}(t) + \alpha_1\sin(\frac{\pi t}{T}) + \alpha_2\sin(\frac{2\pi t}{T})$ を試す</p>
             </div>
             <div class="control-btn-row">
               <button type="button" class="btn btn-vermilion btn-sm" id="action-snap-btn">真の軌道へ戻す（δS = 0）</button>
@@ -402,7 +402,7 @@
               </div>
 
               <div class="sim-explain">
-                <strong>観察ポイント：</strong>$\alpha_1 > 0$（高く寄り道）にすると位置エネルギー $\int V\,dt$ が増えて $-V$ は下がりますが、急いで登り降りするため $\int T\,dt$ がそれ以上に急増します。逆に低くしても $\int V\,dt$ の減少が響き、<strong>どんな曲線に変えても必ず $\Delta S \ge 0$</strong> になります！
+                <strong>観察ポイント：</strong>$\alpha_1 > 0$（高く寄り道）にすると位置エネルギー $\int V\,dt$ が増えて $-V$ は下がるが、急いで登り降りするため $\int T\,dt$ がそれ以上に増える。逆に低くしても $\int V\,dt$ の減少が響き、<strong>どんな曲線に変えても必ず $\Delta S \ge 0$</strong> になる。
               </div>
             </div>
           </div>
@@ -414,27 +414,27 @@
           <article class="step-card">
             <div><span class="step-num">1</span><span class="step-title">真の経路に微小なズレ $\eta(t)$ を足す</span></div>
             <div class="step-body">
-              <p>真の軌道 $q(t)$ に、両端でゼロになる任意の滑らかな関数 $\eta(t)$（$\eta(t_1)=\eta(t_2)=0$）を微小量 $\varepsilon$ だけ加えた仮想経路 $q_\varepsilon(t) = q(t) + \varepsilon\eta(t)$ を考えます。</p>
+              <p>真の軌道 $q(t)$ に、両端でゼロになる任意の滑らかな関数 $\eta(t)$（$\eta(t_1)=\eta(t_2)=0$）を微小量 $\varepsilon$ だけ加えた仮想経路 $q_\varepsilon(t) = q(t) + \varepsilon\eta(t)$ を考える</p>
             </div>
           </article>
           <article class="step-card">
             <div><span class="step-num">2</span><span class="step-title">$\varepsilon$ で微分して1次変分をとる</span></div>
             <div class="step-body">
-              <p>停留条件 $\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{\varepsilon=0} = 0$ に多変数の連鎖律を適用します：</p>
+              <p>停留条件 $\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{\varepsilon=0} = 0$ に多変数の連鎖律を適用する：</p>
               $$\int_{t_1}^{t_2} \left( \frac{\partial L}{\partial q}\eta(t) + \frac{\partial L}{\partial \dot{q}}\dot{\eta}(t) \right) dt = 0$$
             </div>
           </article>
           <article class="step-card">
             <div><span class="step-num">3</span><span class="step-title">第2項を「部分積分」して $\dot{\eta}$ を消す</span></div>
             <div class="step-body">
-              <p>端点条件 $\eta(t_1)=\eta(t_2)=0$ により境界項 $\left[\frac{\partial L}{\partial \dot{q}}\eta\right]_{t_1}^{t_2}$ が綺麗に消え、</p>
+              <p>端点条件 $\eta(t_1)=\eta(t_2)=0$ により境界項 $\left[\frac{\partial L}{\partial \dot{q}}\eta\right]_{t_1}^{t_2}$ が消え、</p>
               $$\int_{t_1}^{t_2} \left( \frac{\partial L}{\partial q} - \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} \right)\eta(t)\,dt = 0$$
             </div>
           </article>
           <article class="step-card">
-            <div><span class="step-num">4</span><span class="step-title">変分法の基本補題で方程式が完成！</span></div>
+            <div><span class="step-num">4</span><span class="step-title">変分法の基本補題で方程式が完成</span></div>
             <div class="step-body">
-              <p>どんな形の $\eta(t)$ を選んでも積分がゼロになるには、カッコの中身が恒等的にゼロでなければなりません：</p>
+              <p>どんな形の $\eta(t)$ を選んでも積分がゼロになるには、カッコの中身が恒等的にゼロでなければならない：</p>
               $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0 \quad (i = 1, \dots, n)$$
             </div>
           </article>
@@ -444,7 +444,7 @@
           <span class="card-tag amber">歴史コラム · 変分法の誕生</span>
           <h4 style="font-size:1.05rem;margin-bottom:6px;">最速降下曲線（ブラキストクローネ問題, 1696年）</h4>
           <p style="font-size:0.9rem;">
-            ヨハン・ベルヌーイがヨーロッパ中の数学者に挑戦状を叩きつけた問題：「高さの異なる2点 $A, B$ を結ぶ滑り台で、重力だけで最も速く降りられる曲線の形は？」。直線ではなく<strong>サイクロイド（車輪上の1点が描く曲線）</strong>であることを、ニュートン・ライプニッツ・ベルヌーイ兄弟・ロピタルらが証明しました。この「ある積分を最小にする曲線を探す」技術こそが変分法であり、やがて最小作用の原理へと結実しました。
+            ヨハン・ベルヌーイがヨーロッパ中の数学者に出した問題：「高さの異なる2点 $A, B$ を結ぶ滑り台で、重力だけで最も速く降りられる曲線の形は？」。直線ではなく<strong>サイクロイド（車輪上の1点が描く曲線）</strong>であることを、ニュートン・ライプニッツ・ベルヌーイ兄弟・ロピタルらが証明した。この「ある積分を最小にする曲線を探す」技術が変分法であり、最小作用の原理へつながった。
           </p>
         </div>
       </div>
@@ -457,9 +457,9 @@
       <div class="container">
         <div class="chapter-header">
           <p class="chapter-eyebrow">CHAPTER 03 · LAGRANGIAN MECHANICS</p>
-          <h2 class="chapter-title">ラグランジュ力学 — 4ステップの黄金レシピと王道モデル導出</h2>
+          <h2 class="chapter-title">ラグランジュ力学 — 4ステップの手順とモデル導出</h2>
           <p class="chapter-intro">
-            ラグランジュ力学の凄さは、どれほど複雑に見える系であっても<strong>まったく同じ4ステップの手順</strong>で機械的に運動方程式を引き出せる点にあります。さらに「循環座標」を見抜けば、方程式を解く前から保存則を手にできます。
+            ラグランジュ力学では、複雑に見える系でも<strong>同じ4ステップの手順</strong>で機械的に運動方程式を引き出せる。「循環座標」を見抜けば、方程式を解く前から保存則が分かる
           </p>
         </div>
 
@@ -467,22 +467,22 @@
           <div class="card">
             <span class="card-tag">STEP 1</span>
             <h3>一般化座標を選ぶ</h3>
-            <p>束縛条件を自然に満たす独立変数 $q_1, \dots, q_n$ を自由度の数だけ決めます（角度 $\theta$ や距離 $r, s$ など）。</p>
+            <p>束縛条件を自然に満たす独立変数 $q_1, \dots, q_n$ を自由度の数だけ決める（角度 $\theta$ や距離 $r, s$ など）</p>
           </div>
           <div class="card">
             <span class="card-tag">STEP 2</span>
             <h3>$T$ と $V$ を書く</h3>
-            <p>直交座標を $q_i$ で表して時間微分し、運動エネルギー $T(q, \dot{q})$ とポテンシャル $V(q)$ をスカラーで書きます。</p>
+            <p>直交座標を $q_i$ で表して時間微分し、運動エネルギー $T(q, \dot{q})$ とポテンシャル $V(q)$ をスカラーで書く</p>
           </div>
           <div class="card">
             <span class="card-tag">STEP 3</span>
             <h3>$L = T - V$ を作る</h3>
-            <p>足し算ではなく<strong>引き算</strong>でラグランジアン $L$ を構成し、陽に含まれない循環座標がないかチェックします。</p>
+            <p>足し算ではなく<strong>引き算</strong>でラグランジアン $L$ を構成し、陽に含まれない循環座標がないか確認する</p>
           </div>
           <div class="card">
             <span class="card-tag">STEP 4</span>
             <h3>方程式に代入</h3>
-            <p>$\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} = \frac{\partial L}{\partial q_i}$ を各 $i$ について計算すれば、見かけの力も自動で揃った運動方程式が完成！</p>
+            <p>$\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} = \frac{\partial L}{\partial q_i}$ を各 $i$ について計算すれば、見かけの力も含む運動方程式が得られる</p>
           </div>
         </div>
 
@@ -493,7 +493,7 @@
               $$p_i \equiv \frac{\partial L}{\partial \dot{q}_i}, \qquad \frac{\partial L}{\partial q_k} = 0 \implies \frac{dp_k}{dt} = 0$$
             </div>
             <p class="formula-note">
-              座標 $q_k$ 自体が $L$ に現れないとき（$\dot{q}_k$ は含まれてよい）、$q_k$ を<strong>循環座標（無視できる座標）</strong>と呼び、対応する一般化運動量 $p_k$ が自動的に保存量となります。
+              座標 $q_k$ 自体が $L$ に現れないとき（$\dot{q}_k$ は含まれてよい）、$q_k$ を<strong>循環座標（無視できる座標）</strong>と呼び、対応する一般化運動量 $p_k$ が保存量となる
             </p>
           </div>
           <div class="formula-box teal">
@@ -502,13 +502,13 @@
               $$\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = \sum_{\alpha} \lambda_\alpha(t)\frac{\partial f_\alpha}{\partial q_i}$$
             </div>
             <p class="formula-note">
-              束縛条件 $f_\alpha(q) = 0$ を未定乗数 $\lambda_\alpha(t)$ で組み込むと、右辺がそのまま一般化束縛力 $Q_i^{(\text{束縛})}$ を与えます。
+              束縛条件 $f_\alpha(q) = 0$ を未定乗数 $\lambda_\alpha(t)$ で組み込むと、右辺がそのまま一般化束縛力 $Q_i^{(\text{束縛})}$ を与える
             </p>
           </div>
         </div>
 
         <!-- Worked Examples Interactive Tabs -->
-        <h3 class="sub-heading">実践演習：4つの王道モデルをラグランジアンで完全導出</h3>
+        <h3 class="sub-heading">実践演習：4つのモデルをラグランジアンで導出</h3>
         <div class="tab-bar" id="lagrange-ex-tabs" role="tablist" aria-label="ラグランジュ導出モデル選択"></div>
         <div class="card" id="lagrange-ex-stage"></div>
       </div>
@@ -521,9 +521,9 @@
       <div class="container">
         <div class="chapter-header">
           <p class="chapter-eyebrow">CHAPTER 04 · SYMMETRY &amp; CONSERVATION</p>
-          <h2 class="chapter-title">対称性とネーターの定理 — 保存則の真の正体</h2>
+          <h2 class="chapter-title">対称性とネーターの定理 — 保存則の正体</h2>
           <p class="chapter-intro">
-            なぜエネルギー、運動量、角運動量、そして電荷は保存するのでしょうか？ 1918年、数学者<strong>エミー・ネーター（Emmy Noether）</strong>は物理学史上屈指の美しい定理を証明しました。保存則は偶然のルールではなく、<strong>「自然法則が持つ連続的な対称性」の必然的な帰結</strong>だったのです。
+            エネルギー・運動量・角運動量・電荷が保存する理由を、1918年に数学者<strong>エミー・ネーター（Emmy Noether）</strong>が定理として示した。保存則は偶然ではなく、<strong>「自然法則が持つ連続的な対称性」の必然的な帰結</strong>である
           </p>
         </div>
 
@@ -533,7 +533,7 @@
             $$\delta q_i = \varepsilon\,\xi_i(q, t), \quad \delta L = \varepsilon\frac{dF}{dt} \quad\Longrightarrow\quad Q = \sum_{i=1}^{n} \frac{\partial L}{\partial \dot{q}_i}\,\xi_i - F = \text{const.}$$
           </div>
           <p class="formula-note">
-            微小変換に対して作用 $S$ が不変（ラグランジアンの変化が全時間微分のみ）であれば、ネーター・チャージ $Q$ は運動方程式に沿って厳密に時間不変（$\frac{dQ}{dt} = 0$）になります。
+            微小変換に対して作用 $S$ が不変（ラグランジアンの変化が全時間微分のみ）であれば、ネーター・チャージ $Q$ は運動方程式に沿って厳密に時間不変（$\frac{dQ}{dt} = 0$）になる
           </p>
         </div>
 
@@ -553,7 +553,7 @@
           <p class="chapter-eyebrow">CHAPTER 05 · HAMILTONIAN MECHANICS &amp; PHASE SPACE</p>
           <h2 class="chapter-title">ハミルトン力学と位相空間 — 運動を「非圧縮な流れ」として観る</h2>
           <p class="chapter-intro">
-            ラグランジュ力学の変数 $(q, \dot{q})$ を、<strong>ルジャンドル変換</strong>によって $(q, p)$（位置と運動量）へ対等に入れ替えると、力学はまったく新しい幾何学的姿——<strong>位相空間（Phase Space）の中の流れ</strong>——を現します。
+            ラグランジュ力学の変数 $(q, \dot{q})$ を、<strong>ルジャンドル変換</strong>によって $(q, p)$（位置と運動量）へ入れ替えると、力学は<strong>位相空間（Phase Space）の中の流れ</strong>という幾何学的な姿になる
           </p>
         </div>
 
@@ -564,7 +564,7 @@
               $$H(q, p, t) = \sum_{i=1}^{n} p_i \dot{q}_i - L(q, \dot{q}, t)$$
             </div>
             <p class="formula-note">
-              全微分 $dH = \sum_i (\dot{q}_i dp_i - \dot{p}_i dq_i) - \frac{\partial L}{\partial t}dt$ を比較することで、速度 $\dot{q}$ が消去され、座標 $q$ と運動量 $p$ の対称な世界へ移行します。時間依存のない標準系では $H = T + V$（全エネルギー）に一致します。
+              全微分 $dH = \sum_i (\dot{q}_i dp_i - \dot{p}_i dq_i) - \frac{\partial L}{\partial t}dt$ を比較すると、速度 $\dot{q}$ が消去され、座標 $q$ と運動量 $p$ の対称な形式へ移る。時間依存のない標準系では $H = T + V$（全エネルギー）に一致する
             </p>
           </div>
           <div class="formula-box vermilion">
@@ -573,7 +573,7 @@
               $$\dot{q}_i = +\frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial q_i}$$
             </div>
             <p class="formula-note">
-              $n$ 本の2階微分方程式が、見事な反対称構造をもつ $2n$ 本の1階微分方程式になります。位相空間内の各点 $(q, p)$ に速度ベクトル $(\dot{q}, \dot{p})$ が一意に定まり、異なる軌道同士は決して交差しません。
+              $n$ 本の2階微分方程式が、反対称構造をもつ $2n$ 本の1階微分方程式になる。位相空間内の各点 $(q, p)$ に速度ベクトル $(\dot{q}, \dot{p})$ が一意に定まり、異なる軌道同士は交差しない
             </p>
           </div>
         </div>
@@ -584,7 +584,7 @@
             $$\nabla\cdot \mathbf{v}_{\text{phase}} = \sum_{i=1}^{n}\left(\frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i}\right) = \sum_{i=1}^{n}\left(\frac{\partial^2 H}{\partial q_i \partial p_i} - \frac{\partial^2 H}{\partial p_i \partial q_i}\right) = 0$$
           </div>
           <p class="formula-note">
-            ハミルトン流の発散は恒等的にゼロ！ つまり位相空間の初期条件の「塊（状態アンサンブル）」は、非線形な流れによってどれほど細長く引き伸ばされても、<strong>その体積（2次元なら面積）が厳密に一定</strong>に保たれます。
+            ハミルトン流の発散は恒等的にゼロ。位相空間の初期条件の「塊（状態アンサンブル）」は、非線形な流れで細長く引き伸ばされても、<strong>その体積（2次元なら面積）が厳密に一定</strong>に保たれる
           </p>
         </div>
 
@@ -608,7 +608,7 @@
               <div class="sim-legend">
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>リウヴィル領域（位相流体パッチ）</span>
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>セパラトリクス（境界臨界軌道）</span>
-                <span class="legend-item">キャンバスをクリックすると任意の初期条件 $(q_0, p_0)$ から軌道を追加できます</span>
+                <span class="legend-item">キャンバスをクリックすると任意の初期条件 $(q_0, p_0)$ から軌道を追加できる</span>
               </div>
             </div>
 
@@ -635,7 +635,7 @@
               </div>
 
               <div class="sim-explain">
-                <strong>注目ポイント：</strong>「大振幅単振り子」や「二重井戸」を選ぶと、緑色の円形パッチが激しいせん断で細長いリボン状に引き伸ばされていきます。それでも右上の<strong>面積比が 100.00% 付近で保たれ続ける</strong>のがリウヴィルの定理であり、このシミュレーターは面積保存を守る<strong>シンプレクティック積分器（Velocity Verlet法）</strong>で計算しています。
+                <strong>注目ポイント：</strong>「大振幅単振り子」や「二重井戸」を選ぶと、緑色の円形パッチが激しいせん断で細長いリボン状に引き伸ばされる。それでも右上の<strong>面積比が 100.00% 付近で保たれ続ける</strong>のがリウヴィルの定理。計算には面積保存を守る<strong>シンプレクティック積分器（Velocity Verlet法）</strong>を使う。
               </div>
             </div>
           </div>
@@ -652,7 +652,7 @@
           <p class="chapter-eyebrow">CHAPTER 06 · INTERACTIVE MECHANICS LAB</p>
           <h2 class="chapter-title">動く解析力学実験室 — カオス・有効ポテンシャル・基準振動</h2>
           <p class="chapter-intro">
-            解析力学で導かれた方程式をリアルタイムで数値積分し、数式だけでは見えない非線形現象・保存則・対角化の美しさを3つの実験室で体感してください。
+            解析力学で導いた方程式をリアルタイムで数値積分し、数式だけでは見えない非線形現象・保存則・対角化を3つの実験室で確かめる
           </p>
         </div>
 
@@ -667,7 +667,7 @@
           <div class="sim-header">
             <div class="sim-title-group">
               <h3>ラボ A：二重振り子 — 決定論的カオスとエネルギー厳密保存</h3>
-              <p>ラグランジュ方程式を4次ルンゲ＝クッタ法（RK4）で高精度積分。エネルギー $E = T + V$ の保存と初期値鋭敏性を同時に観察します。</p>
+              <p>ラグランジュ方程式を4次ルンゲ＝クッタ法（RK4）で高精度積分。エネルギー $E = T + V$ の保存と初期値鋭敏性を同時に観察</p>
             </div>
             <div class="control-btn-row">
               <button type="button" class="btn btn-primary btn-sm" id="dp-pause-btn">一時停止</button>
@@ -684,7 +684,7 @@
               <div class="sim-legend">
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>$T$（運動エネルギー）</span>
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-amber);"></span>$V$（ポテンシャル）</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>$E = T + V$（保存量！）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-teal);"></span>$E = T + V$（保存量）</span>
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-vermilion);"></span>$L = T - V$（ラグランジアン）</span>
               </div>
             </div>
@@ -739,7 +739,7 @@
               </div>
 
               <div class="sim-explain">
-                朱色と緑の振り子は初期角度がたった <strong>0.06°</strong> しか違わないのに、数秒でまったく異なる軌道へ分かれます。それでも右グラフの緑線 $E = T + V$ は寸分違わず水平を保ちます！
+                朱色と緑の振り子は初期角度が <strong>0.06°</strong> しか違わないのに、数秒で異なる軌道へ分かれる。それでも右グラフの緑線 $E = T + V$ は水平を保つ
               </div>
             </div>
           </div>
@@ -750,7 +750,7 @@
           <div class="sim-header">
             <div class="sim-title-group">
               <h3>ラボ B：ケプラー問題・有効ポテンシャル $V_{\text{eff}}(r)$ ＆ ベルトランの定理</h3>
-              <p>循環座標 $\theta$ から生まれる角運動量保存 $\ell = r^2\dot{\theta}$ により、2次元軌道が1次元の「ポテンシャルの谷の往復」に還元されます。</p>
+              <p>循環座標 $\theta$ から生まれる角運動量保存 $\ell = r^2\dot{\theta}$ により、2次元軌道が1次元の「ポテンシャルの谷の往復」に還元される</p>
             </div>
             <div class="control-btn-row">
               <button type="button" class="btn btn-secondary btn-xs" data-kepler-preset="circle">円軌道</button>
@@ -811,7 +811,7 @@
               </div>
 
               <div class="sim-explain">
-                <strong>ベルトランの定理を体感：</strong>$n = 1.00$（逆2乗力）のとき楕円軌道はピタリと閉じますが、$n$ をわずか $1.08$ や $0.92$ にずらすだけで楕円の長軸が回転（歳差運動）し花模様を描きます！
+                <strong>ベルトランの定理：</strong>$n = 1.00$（逆2乗力）のとき楕円軌道は閉じるが、$n$ をわずか $1.08$ や $0.92$ にずらすだけで楕円の長軸が回転（歳差運動）し花模様を描く
               </div>
             </div>
           </div>
@@ -821,8 +821,8 @@
         <div class="sim-panel" data-lab-panel="coupled" hidden>
           <div class="sim-header">
             <div class="sim-title-group">
-              <h3>ラボ C：連成振動子 — 座標変換（規準座標）が複雑さを消し去る瞬間</h3>
-              <p>結合バネで絡み合った $(x_1, x_2)$ の運動も、規準座標 $Q_+ = \frac{x_1+x_2}{\sqrt{2}},\; Q_- = \frac{x_1-x_2}{\sqrt{2}}$ へ変換すると独立な2つの単振動へ見事に分解されます。</p>
+              <h3>ラボ C：連成振動子 — 座標変換（規準座標）で運動を分解</h3>
+              <p>結合バネで絡み合った $(x_1, x_2)$ の運動も、規準座標 $Q_+ = \frac{x_1+x_2}{\sqrt{2}},\; Q_- = \frac{x_1-x_2}{\sqrt{2}}$ へ変換すると独立な2つの単振動へ分解される</p>
             </div>
             <div class="control-btn-row">
               <button type="button" class="btn btn-secondary btn-xs" data-coupled-preset="inphase">同位相モード ($Q_+$)</button>
@@ -873,7 +873,7 @@
               </div>
 
               <div class="sim-explain">
-                「うなり」モードでは上段の $x_1, x_2$ の間でエネルギーが行き来して複雑に見えますが、下段の規準座標 $(Q_+, Q_-)$ は<strong>最初から最後まで一定の振幅で揺れる単純なサイン波</strong>です！
+                「うなり」モードでは上段の $x_1, x_2$ の間でエネルギーが行き来して複雑に見えるが、下段の規準座標 $(Q_+, Q_-)$ は<strong>一定の振幅で揺れる単純なサイン波</strong>
               </div>
             </div>
           </div>
@@ -890,7 +890,7 @@
           <p class="chapter-eyebrow">CHAPTER 07 · ADVANCED FORMALISM &amp; MODERN PHYSICS</p>
           <h2 class="chapter-title">正準変換・ポアソン括弧・ハミルトン–ヤコビ理論、そして現代物理へ</h2>
           <p class="chapter-intro">
-            ハミルトン力学のさらなる発展形は、単なる古典力学の計算技法を超え、20世紀に誕生した<strong>量子力学・一般相対性理論・素粒子論</strong>へと一本の道で直結しています。
+            ハミルトン力学の発展形は古典力学の計算技法にとどまらず、20世紀に誕生した<strong>量子力学・一般相対性理論・素粒子論</strong>へ直結している
           </p>
         </div>
 
@@ -898,28 +898,28 @@
           <article class="card">
             <span class="card-tag">代数構造</span>
             <h3>ポアソン括弧と時間発展の普遍式</h3>
-            <p>位相空間上の2つの物理量 $f(q,p), g(q,p)$ に対して次を定義します：</p>
+            <p>位相空間上の2つの物理量 $f(q,p), g(q,p)$ に対して次を定義する：</p>
             <div class="formula-box" style="margin:12px 0;">
               <div class="formula-math">
                 $$\{f, g\} \equiv \sum_{i=1}^{n}\left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right)$$
               </div>
             </div>
             <p style="font-size:0.9rem;">
-              任意の物理量 $f$ の時間変化は $\frac{df}{dt} = \{f, H\} + \frac{\partial f}{\partial t}$ と1行で書け、$\{f, H\} = 0$ が保存則の必要十分条件になります。特に基本括弧は $\{q_i, p_j\} = \delta_{ij}$ です。
+              任意の物理量 $f$ の時間変化は $\frac{df}{dt} = \{f, H\} + \frac{\partial f}{\partial t}$ と1行で書け、$\{f, H\} = 0$ が保存則の必要十分条件になる。基本括弧は $\{q_i, p_j\} = \delta_{ij}$
             </p>
           </article>
 
           <article class="card">
             <span class="card-tag vermilion">幾何構造</span>
             <h3>正準変換とハミルトン–ヤコビ方程式</h3>
-            <p>座標と運動量を混ぜて変換 $(q, p) \to (Q, P)$ しても正準方程式の形を保つ変換が<strong>正準変換</strong>です。変換後のハミルトニアンを $K = 0$ にする特別な母関数 $S(q, P, t)$ を求めると：</p>
+            <p>座標と運動量を混ぜて変換 $(q, p) \to (Q, P)$ しても正準方程式の形を保つ変換が<strong>正準変換</strong>。変換後のハミルトニアンを $K = 0$ にする特別な母関数 $S(q, P, t)$ を求めると：</p>
             <div class="formula-box vermilion" style="margin:12px 0;">
               <div class="formula-math">
                 $$H\!\left(q_1, \dots, q_n, \frac{\partial S}{\partial q_1}, \dots, \frac{\partial S}{\partial q_n}, t\right) + \frac{\partial S}{\partial t} = 0$$
               </div>
             </div>
             <p style="font-size:0.9rem;">
-              これは幾何光学における波面の伝播方程式（アイコナール方程式）と瓜二つであり、シュレーディンガーが<strong>波動力学（シュレーディンガー方程式）</strong>を着想する直接の引き金となりました。
+              これは幾何光学の波面の伝播方程式（アイコナール方程式）と同じ形で、シュレーディンガーが<strong>波動力学（シュレーディンガー方程式）</strong>を着想するきっかけとなった
             </p>
           </article>
         </div>
@@ -931,34 +931,34 @@
             <span class="bridge-flow">POISSON → QUANTUM</span>
             <h3>正準量子化</h3>
             <p style="font-size:0.86rem;">
-              ディラックは古典のポアソン括弧を演算子の交換子へ置き換える対応 $\{A, B\} \to \frac{1}{i\hbar}[\hat{A}, \hat{B}]$ を発見。ハイゼンベルク方程式と不確定性原理が直ちに現れます。
+              ディラックは古典のポアソン括弧を演算子の交換子へ置き換える対応 $\{A, B\} \to \frac{1}{i\hbar}[\hat{A}, \hat{B}]$ を発見。ハイゼンベルク方程式と不確定性原理が直ちに現れる
             </p>
           </article>
           <article class="bridge-card">
             <span class="bridge-flow">ACTION → PATH INTEGRAL</span>
             <h3>ファインマン経路積分</h3>
             <p style="font-size:0.86rem;">
-              量子粒子はあらゆる経路を位相因子 $e^{iS/\hbar}$ で同時に通過します。$\hbar \to 0$ 極限で位相が打ち消し合わず生き残る経路こそ、停留作用 $\delta S = 0$ の古典軌道です。
+              量子粒子はあらゆる経路を位相因子 $e^{iS/\hbar}$ で同時に通過する。$\hbar \to 0$ 極限で位相が打ち消し合わず残る経路が、停留作用 $\delta S = 0$ の古典軌道
             </p>
           </article>
           <article class="bridge-card">
             <span class="bridge-flow">NOETHER → STANDARD MODEL</span>
             <h3>素粒子標準模型・ゲージ理論</h3>
             <p style="font-size:0.86rem;">
-              電磁気力・弱い力・強い力はすべて $SU(3) \times SU(2) \times U(1)$ の局所ゲージ対称性を満たすラグランジアン密度 $\mathcal{L}$ から統一的に導かれます。
+              電磁気力・弱い力・強い力はすべて $SU(3) \times SU(2) \times U(1)$ の局所ゲージ対称性を満たすラグランジアン密度 $\mathcal{L}$ から統一的に導かれる
             </p>
           </article>
           <article class="bridge-card">
             <span class="bridge-flow">VARIATION → RELATIVITY</span>
             <h3>一般相対性理論</h3>
             <p style="font-size:0.86rem;">
-              時空の計量 $g_{\mu\nu}$ に対するアインシュタイン–ヒルベルト作用 $S = \int R\sqrt{-g}\,d^4x$ の変分 $\delta S = 0$ から、重力場のアインシュタイン方程式が導出されます。
+              時空の計量 $g_{\mu\nu}$ に対するアインシュタイン–ヒルベルト作用 $S = \int R\sqrt{-g}\,d^4x$ の変分 $\delta S = 0$ から、重力場のアインシュタイン方程式が導かれる
             </p>
           </article>
         </div>
 
         <!-- 6 Common Pitfalls -->
-        <h3 class="sub-heading">学習者がつまずきやすい「解析力学の6つの誤解」</h3>
+        <h3 class="sub-heading">解析力学のよくある6つの誤解</h3>
         <div class="grid-3" id="pitfalls-grid"></div>
       </div>
     </section>
@@ -972,7 +972,7 @@
           <p class="chapter-eyebrow">CHAPTER 08 · PRACTICE &amp; GLOSSARY</p>
           <h2 class="chapter-title">理解度チェック4択クイズ ＆ 解析力学用語ミニ辞書</h2>
           <p class="chapter-intro">
-            ここまでの内容を全16問の4択クイズで確認してみましょう。気になる概念は下の用語辞書（全30語）からすぐに検索できます。
+            ここまでの内容を全16問の4択クイズで確認。概念は下の用語辞書（全30語）で検索できる
           </p>
         </div>
 
@@ -1045,7 +1045,7 @@
             </span>
           </a>
           <p class="footer-brand-desc">
-            最小作用の原理からラグランジュ力学、ネーターの定理、ハミルトン力学、位相空間、現代物理への接続までを、動く物理シミュレーションと図解でわかりやすくまとめた無料学習Webサイトです。
+            最小作用の原理からラグランジュ力学、ネーターの定理、ハミルトン力学、位相空間、現代物理への接続までを、物理シミュレーションと図解でまとめた無料学習サイト
           </p>
         </div>
 
